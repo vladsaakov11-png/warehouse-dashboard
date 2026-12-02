@@ -241,59 +241,72 @@ body.auth-wait #login{display:none}
 .hello blockquote{margin:0;max-width:640px;font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
 .hello p{margin:18px 0 0;color:var(--muted);font-size:15px}
 
-/* ===== Статистика: пігулка в кутку ===== */
+/* ===== Статистика ===== */
+.st-tab{position:fixed;right:0;top:50%;z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 7px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--panel);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer;transform:translateY(-50%);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.st-tab span.t{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.03em}
+.st-tab b{padding:3px 5px;border-radius:7px;font-size:11px;font-weight:800;background:var(--panel2);color:var(--muted)}
+.st-tab:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+body.auth-wait .st-tab,body.auth-out .st-tab{display:none}
 .z-red{--z:#ef6b6b}.z-yellow{--z:#e3b341}.z-green{--z:#4cc38a}.z-none{--z:var(--muted)}
 :root[data-theme="light"] .z-red{--z:#c43c3c}
 :root[data-theme="light"] .z-yellow{--z:#a8730e}
 :root[data-theme="light"] .z-green{--z:#18885a}
-main{padding-bottom:84px}
-.pill-dock{position:fixed;right:20px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;padding:7px 7px 7px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.35)}
-:root[data-theme="light"] .pill-dock{box-shadow:0 12px 30px rgba(20,30,50,.15)}
-body.auth-wait .pill-dock,body.auth-out .pill-dock{display:none}
-.pd-pct{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;color:var(--z);background:color-mix(in srgb,var(--z) 16%,transparent);border:0;cursor:default;white-space:nowrap}
-.pd-pct small{font-size:10px;font-weight:700;opacity:.85}
-.pd-cnt{padding:0 4px;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pd-cnt b{color:var(--ink);font-weight:800}
-.pill-dock button{border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
-.pd-up,.pd-no,.pd-yes,.pd-cancel{padding:8px 13px;border:1px solid var(--line);color:var(--ink)}
-.pd-up{border-color:color-mix(in srgb,#4cc38a 55%,var(--line));background:color-mix(in srgb,#4cc38a 14%,var(--panel2))}
-.pd-no{border-color:color-mix(in srgb,#ef6b6b 45%,var(--line));background:color-mix(in srgb,#ef6b6b 10%,var(--panel2))}
-.pd-up:hover,.pd-no:hover{filter:brightness(1.12)}
-.pd-undo{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px}
-.pd-undo:disabled{opacity:.35;cursor:default}
-.pd-q{padding:0 4px 0 6px;font-weight:700;font-size:13px;white-space:nowrap}
-.pd-yes{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.pd-cancel{background:var(--panel2)}
-.pd-team{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:0;background:none;color:var(--ink)}
-.pd-team .pd-pct{cursor:pointer}
-/* Команда (для керівника) */
-.team-pop{position:fixed;right:20px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:31;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow:auto;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 16px 40px rgba(0,0,0,.4);display:none}
-body.team-open .team-pop{display:block}
-.team-pop header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.team-pop h3{margin:0;font-size:15px;font-weight:800}
-.team-pop header small{display:block;color:var(--muted);font-size:11px;font-weight:600}
-.team-pop .x{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--ink);font-size:17px;cursor:pointer}
-.st-team{width:100%;border-collapse:collapse;font-size:13px}
-.st-team th{padding:7px 4px;color:var(--muted);font-size:11px;font-weight:700;text-align:right;border-bottom:1px solid var(--line)}
+.st-tab b.z-red,.st-tab b.z-yellow,.st-tab b.z-green{background:color-mix(in srgb,var(--z) 18%,transparent);color:var(--z)}
+
+#stBack{position:fixed;inset:0;z-index:40;background:rgba(5,8,14,.45);opacity:0;pointer-events:none;transition:opacity .15s}
+#stPanel{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);box-shadow:-16px 0 40px rgba(0,0,0,.3);transform:translateX(102%);transition:transform .2s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.st-open #stBack{opacity:1;pointer-events:auto}
+body.st-open #stPanel{transform:none}
+.st-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 22px 12px}
+.st-head h3{margin:0;font-size:18px;font-weight:800}
+.st-head small{display:block;margin-top:3px;color:var(--muted);font-size:12px;font-weight:600}
+.st-x{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.st-body{flex:1;overflow:auto;padding:4px 22px 22px}
+.st-pct{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
+.st-pct b{font-size:52px;font-weight:800;letter-spacing:-.03em;color:var(--z)}
+.st-pct span{font-size:13px;font-weight:700;color:var(--z)}
+.st-bar{position:relative;height:10px;margin:8px 0 6px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,#ef6b6b 30%,transparent) 0 70%,color-mix(in srgb,#e3b341 30%,transparent) 70% 80%,color-mix(in srgb,#4cc38a 30%,transparent) 80%)}
+.st-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--z);transition:width .25s}
+.st-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.st-scale span:nth-child(2){margin-left:58%}.st-scale span:nth-child(3){margin-left:auto;margin-right:8%}
+.st-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.st-nums div{padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);text-align:center}
+.st-nums b{display:block;font-size:24px;font-weight:800}
+.st-nums small{color:var(--muted);font-size:12px;font-weight:600}
+.st-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-btns button{padding:16px 10px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:800;font-size:15px;line-height:1.25;cursor:pointer}
+.st-btns .up{border-color:color-mix(in srgb,#4cc38a 55%,var(--line));background:color-mix(in srgb,#4cc38a 14%,var(--panel2))}
+.st-btns .no{border-color:color-mix(in srgb,#ef6b6b 45%,var(--line));background:color-mix(in srgb,#ef6b6b 10%,var(--panel2))}
+.st-btns button:disabled{opacity:.5;cursor:wait}
+.st-confirm{margin-top:12px;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:var(--accent-soft)}
+.st-confirm p{margin:0 0 12px;font-weight:700}
+.st-confirm div{display:flex;gap:8px}
+.st-confirm button{flex:1;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;cursor:pointer}
+.st-confirm .ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.st-undo{width:100%;margin-top:12px;padding:11px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--muted);font-weight:700;cursor:pointer}
+.st-undo:hover:not(:disabled){color:var(--ink);border-color:var(--muted)}
+.st-undo:disabled{opacity:.45;cursor:default}
+.st-note{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.st-err{min-height:18px;margin-top:10px;color:#f08a8a;font-size:13px;font-weight:600}
+.st-team{width:100%;border-collapse:collapse;font-size:14px}
+.st-team th{padding:8px 6px;color:var(--muted);font-size:11px;font-weight:700;text-align:right;border-bottom:1px solid var(--line)}
 .st-team th:first-child,.st-team td:first-child{text-align:left}
-.st-team td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.st-team td{padding:12px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .st-team td:first-child{font-weight:700}
-.pill{display:inline-block;min-width:54px;padding:2px 7px;border-radius:999px;font-weight:800;font-size:12px;text-align:center;color:var(--z);background:color-mix(in srgb,var(--z) 16%,transparent)}
-.st-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0;font-size:11px;color:var(--muted)}
+.pill{display:inline-block;min-width:58px;padding:3px 8px;border-radius:999px;font-weight:800;font-size:13px;text-align:center;color:var(--z);background:color-mix(in srgb,var(--z) 16%,transparent)}
+.st-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 0;font-size:12px;color:var(--muted)}
 .st-legend span{display:inline-flex;align-items:center;gap:5px}
-.st-legend i{width:8px;height:8px;border-radius:50%;background:var(--z)}
-.st-note{margin:8px 0 0;color:var(--muted);font-size:12px}
+.st-legend i{width:9px;height:9px;border-radius:50%;background:var(--z)}
+.st-refresh{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+main{padding-right:34px}
 @media (max-width:800px){
-  main{padding-bottom:96px}
-  .pill-dock{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;border-radius:18px;padding:7px}
-  .pd-up,.pd-no,.pd-yes,.pd-cancel{flex:1;padding:11px 8px;font-size:13px}
-  .pd-undo{width:40px;height:40px}
-  .pd-cnt{display:none}
-  .pd-q{flex-basis:100%;padding:2px 4px 4px;text-align:center}
-  .pill-dock.confirm{flex-wrap:wrap}
-  .team-pop{right:12px;left:12px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px))}
-  #toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  main{padding-right:30px}
+  .st-tab{gap:6px;padding:10px 3px;font-size:10px;border-radius:10px 0 0 10px}
+  .st-tab b{padding:2px 3px;font-size:10px}
+  #stPanel{top:auto;left:0;width:100%;max-height:92vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(102%)}
+  .st-pct b{font-size:44px}
 }
+@media (prefers-reduced-motion:reduce){ #stPanel,#stBack,.st-bar i{transition:none} }
 </style>
 </head>
 <body class="auth-wait">
@@ -321,8 +334,12 @@ body.team-open .team-pop{display:block}
   <main id="main"><div class="empty">Оберіть товар зі списку.</div></main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<div class="pill-dock" id="dock" role="group" aria-label="Моя статистика за сьогодні"></div>
-<div class="team-pop" id="teamPop" role="dialog" aria-label="Статистика команди"></div>
+<button class="st-tab" id="stTab" aria-controls="stPanel" aria-expanded="false"><span class="t" id="stTabT">Моя статистика</span><b id="stTabPct">—</b></button>
+<div id="stBack"></div>
+<aside id="stPanel" role="dialog" aria-modal="true" aria-labelledby="stTitle" aria-hidden="true">
+  <div class="st-head"><div><h3 id="stTitle">Моя статистика</h3><small id="stSub">Сьогодні</small></div><button class="st-x" id="stClose" aria-label="Закрити">×</button></div>
+  <div class="st-body" id="stBody"></div>
+</aside>
 <div id="pop" role="dialog" aria-label="Картка товару"></div>
 
 <script>
@@ -687,23 +704,13 @@ $('main').addEventListener('scroll', hidePop);
 
 $('#q').addEventListener('input', renderList);
 document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT') return;
+  if (e.target.tagName === 'INPUT' || document.body.classList.contains('st-open')) return;
   if (e.key === 'ArrowRight') go(stage + 1);
   if (e.key === 'ArrowLeft') go(stage - 1);
 });
 
-// ===================== СТАТИСТИКА (пігулка в кутку) =====================
-// Менеджер нічого не чекає: натиснув — цифри змінились миттєво, а в таблицю дані йдуть у фоні.
-// Якщо інтернет зник, дії зберігаються в браузері й відправляться самі, щойно зв'язок повернеться.
-let role = null, me = null, team = null, pending = null, pendTimer = null, teamTimer = null, undoTimer = null, stErr = '';
-let queue = [], lastLocal = null, flushing = false, inflight = null, retryTimer = null, offlineWarned = false, srvSnap = null;
-const UNDO_MS = 10 * 60000;
-const qKey = () => 'kc-q-' + (firebase.auth().currentUser || {}).email;
-const saveQ = () => { try { localStorage.setItem(qKey(), JSON.stringify({ queue, lastLocal, srvSnap })); } catch(e){} };
-const loadQ = () => { try { const o = JSON.parse(localStorage.getItem(qKey()) || '{}'); queue = o.queue || []; lastLocal = o.lastLocal || null; srvSnap = o.srvSnap || null; } catch(e){ queue = []; lastLocal = null; srvSnap = null; } };
-const todayStr = () => new Date().toLocaleDateString('uk-UA', { timeZone: 'Europe/Kiev', day: '2-digit', month: '2-digit', year: 'numeric' });
-const snap = d => { srvSnap = { up: d.up, no: d.no, date: d.date }; saveQ(); };
-const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// ===================== СТАТИСТИКА =====================
+let role = null, me = null, team = null, stBusy = false, pending = null, teamTimer = null, undoTimer = null;
 
 async function api(params){
   for (let attempt = 0; attempt < 2; attempt++){
@@ -717,153 +724,137 @@ async function api(params){
 
 const pctOf = (up, no) => (up + no) ? up / (up + no) * 100 : null;
 const zoneOf = p => p === null ? 'z-none' : p < 70 ? 'z-red' : p < 80 ? 'z-yellow' : 'z-green';
+const zoneText = p => p === null ? 'Ще немає замовлень' : p < 70 ? 'Червона зона' : p < 80 ? 'Жовта зона' : 'Зелена зона';
 const fmtPct = p => p === null ? '—' : (Math.round(p * 10) / 10).toLocaleString('uk-UA') + '%';
-const KIND = { up: 'З допродажем', no: 'Без допродажу' };
-const canUndo = () => lastLocal && Date.now() - lastLocal.ts < UNDO_MS;
-
-// Серверні цифри + ще не відправлені дії
-function applyQueue(srv){
-  const m = { up: srv.up || 0, no: srv.no || 0, date: srv.date };
-  queue.forEach(op => { if (op.a === 'add') m[op.k]++; else if (op.k) m[op.k] = Math.max(0, m[op.k] - 1); });
-  return m;
-}
 
 async function initStats(){
-  loadQ();
   try {
     const d = await api({ a: 'me' });
     if (d.error) throw new Error(d.error);
     role = d.role;
-    if (role === 'manager'){ snap(d); me = applyQueue(d); if (!lastLocal && d.last) lastLocal = { kind: d.last.kind, ts: Date.now() - (600 - d.last.left) * 1000, id: null }; flush(); }
-    else await refreshTeam();
-  } catch(e){
-    // Немає зв'язку — менеджер усе одно може відмічати, відправимо пізніше
-    const login = String((firebase.auth().currentUser || {}).email || '').split('@')[0];
-    role = ['vladislav', 'evgeniy'].indexOf(login) !== -1 ? 'admin' : 'manager';
-    if (role === 'manager'){ me = applyQueue(srvSnap && srvSnap.date === todayStr() ? { up: srvSnap.up, no: srvSnap.no } : { up: 0, no: 0 }); me.offline = true; }
-    scheduleRetry();
-  }
-  renderDock();
+    if (role === 'manager'){ me = d; }
+    $('#stTabT').textContent = role === 'admin' ? 'Статистика команди' : 'Моя статистика';
+    $('#stTitle').textContent = role === 'admin' ? 'Статистика команди' : 'Моя статистика';
+    updateTab();
+  } catch(e){ /* кнопка лишиться з «—», спробуємо при відкритті */ }
 }
 
-function renderDock(){
-  const dock = $('#dock');
-  if (!role){ dock.innerHTML = '<span class="pd-cnt">Статистика…</span>'; return; }
-  if (role === 'admin'){
-    const tu = team ? team.team.reduce((s, r) => s + r.up, 0) : 0, tn = team ? team.team.reduce((s, r) => s + r.no, 0) : 0, p = pctOf(tu, tn);
-    dock.innerHTML = `<button class="pd-team" id="pdTeam" aria-expanded="${document.body.classList.contains('team-open')}">
-      <span class="pd-pct ${zoneOf(p)}">${fmtPct(p)}</span>Команда сьогодні ▴</button>`;
-    $('#pdTeam').onclick = toggleTeam;
-    return;
-  }
-  dock.classList.toggle('confirm', !!pending);
-  if (pending){
-    dock.innerHTML = `<span class="pd-q">Зарахувати «${KIND[pending]}»?</span>
-      <button class="pd-yes" id="pdYes">Так</button><button class="pd-cancel" id="pdNo">Ні</button>`;
-    $('#pdYes').onclick = () => addStat(pending);
-    $('#pdNo').onclick = () => { pending = null; renderDock(); };
-    $('#pdYes').focus();
-    return;
-  }
-  const p = pctOf(me.up, me.no), undo = canUndo();
-  const lastTxt = undo ? `Скасувати останнє: «${KIND[lastLocal.kind]}»` : 'Скасувати останнє';
-  dock.innerHTML = `
-    <span class="pd-pct ${zoneOf(p)}">${fmtPct(p)}${queue.length && me.offline ? ' <small>⟳</small>' : ''}</span>
-    <span class="pd-cnt"><b>${me.up}</b> з доп · <b>${me.no}</b> без</span>
-    <button class="pd-up" data-k="up">+ З доп.</button>
-    <button class="pd-no" data-k="no">+ Без</button>
-    <button class="pd-undo" id="pdUndo" aria-label="${lastTxt}" ${undo ? '' : 'disabled'}>↶</button>`;
-  dock.querySelectorAll('.pd-up,.pd-no').forEach(b => b.onclick = () => {
-    pending = b.dataset.k; renderDock();
-    clearTimeout(pendTimer); pendTimer = setTimeout(() => { if (pending){ pending = null; renderDock(); } }, 6000);
-  });
-  $('#pdUndo').onclick = undoStat;
-  clearTimeout(undoTimer);
-  if (undo) undoTimer = setTimeout(() => { if (!pending) renderDock(); }, UNDO_MS - (Date.now() - lastLocal.ts) + 100);
+function updateTab(){
+  const b = $('#stTabPct');
+  if (role === 'manager' && me){
+    const p = pctOf(me.up, me.no);
+    b.textContent = fmtPct(p); b.className = zoneOf(p);
+  } else { b.textContent = role === 'admin' ? '👥' : '—'; b.className = ''; }
 }
 
-function addStat(k){
-  pending = null; clearTimeout(pendTimer);
-  const id = newId();
-  me[k] += 1;
-  lastLocal = { kind: k, ts: Date.now(), id };
-  queue.push({ id, a: 'add', k });
-  saveQ(); renderDock();
-  toast('Зараховано: «' + KIND[k] + '» ✓');
-  flush();
+function openStats(){
+  document.body.classList.add('st-open');
+  $('#stTab').setAttribute('aria-expanded', 'true');
+  $('#stPanel').setAttribute('aria-hidden', 'false');
+  pending = null;
+  renderStats();
+  refreshStats();
+  if (role === 'admin'){ clearInterval(teamTimer); teamTimer = setInterval(refreshStats, 60000); }
+  setTimeout(() => $('#stClose').focus(), 50);
+}
+function closeStats(){
+  document.body.classList.remove('st-open');
+  $('#stTab').setAttribute('aria-expanded', 'false');
+  $('#stPanel').setAttribute('aria-hidden', 'true');
+  clearInterval(teamTimer); pending = null;
 }
 
-function undoStat(){
-  if (!canUndo()) return;
-  const k = lastLocal.kind;
-  me[k] = Math.max(0, me[k] - 1);
-  const i = lastLocal.id ? queue.findIndex(op => op.id === lastLocal.id) : -1;
-  if (i !== -1 && queue[i].id !== inflight) queue.splice(i, 1);   // ще не відправлено — просто прибираємо
-  else queue.push({ id: newId(), a: 'undo', k });           // уже в таблиці — відправляємо скасування
-  lastLocal = null;
-  saveQ(); renderDock();
-  toast('Останнє скасовано');
-  flush();
-}
-
-// Фонова відправка черги по одній дії
-async function flush(){
-  if (flushing || !queue.length) return;
-  flushing = true;
+async function refreshStats(){
   try {
-    while (queue.length){
-      const op = queue[0]; inflight = op.id;
-      const d = await api({ a: op.a, k: op.k || '', id: op.id });
-      if (d.error && d.error !== 'kind') throw new Error(d.error);
-      queue = queue.filter(x => x.id !== op.id); inflight = null;
-      if (d.up !== undefined) snap(d); else saveQ();
-      if (!queue.length && d.up !== undefined){ me = applyQueue(d); }
-    }
-    me.offline = false; offlineWarned = false; clearTimeout(retryTimer);
-  } catch(e){
-    me.offline = true;
-    if (!offlineWarned){ offlineWarned = true; toast('Немає зв’язку. Відмітки збережено, відправимо автоматично.'); }
-    scheduleRetry();
-  } finally {
-    flushing = false; inflight = null;
-    if (!pending) renderDock();
-  }
-}
-function scheduleRetry(){ clearTimeout(retryTimer); retryTimer = setTimeout(() => (role === 'admin' && !team) || (role === 'manager' && !me.date) ? initStats() : flush(), 10000); }
-window.addEventListener('online', () => { if (role === 'manager') flush(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && role === 'manager') flush(); });
-
-// ---- Команда (для керівника) ----
-async function refreshTeam(){
-  try {
-    const d = await api({ a: 'team' });
+    if (!role) await initStats();
+    const d = await api({ a: role === 'admin' ? 'team' : 'me' });
     if (d.error) throw new Error(d.error);
-    team = d; stErr = '';
-  } catch(e){ stErr = 'Не вдалося оновити.'; }
-  renderDock(); renderTeam();
+    if (role === 'admin') team = d; else me = d;
+    updateTab(); renderStats();
+  } catch(e){ renderStats('Не вдалося оновити статистику. Перевірте інтернет.'); }
 }
-function toggleTeam(){
-  const open = document.body.classList.toggle('team-open');
-  clearInterval(teamTimer);
-  if (open){ renderTeam(); refreshTeam(); teamTimer = setInterval(refreshTeam, 60000); }
-  renderDock();
+
+function renderStats(err){
+  const body = $('#stBody');
+  if (!document.body.classList.contains('st-open')) return;
+  if (role === 'admin') return renderTeam(body, err);
+  if (!me){ body.innerHTML = '<p class="st-note">Завантаження…</p>' + (err ? `<div class="st-err">${err}</div>` : ''); return; }
+  $('#stSub').textContent = 'Сьогодні, ' + me.date + ' · обнуляється о 00:00';
+  const p = pctOf(me.up, me.no), z = zoneOf(p);
+  body.innerHTML = `
+    <div class="${z}">
+      <div class="st-pct"><b>${fmtPct(p)}</b><span>${zoneText(p)}</span></div>
+      <div class="st-bar"><i style="width:${p === null ? 0 : Math.min(100, p)}%"></i></div>
+      <div class="st-scale"><span>0%</span><span>70%</span><span>80%</span><span>100%</span></div>
+    </div>
+    <div class="st-nums">
+      <div><b>${me.up}</b><small>З допродажем</small></div>
+      <div><b>${me.no}</b><small>Без допродажу</small></div>
+      <div><b>${me.up + me.no}</b><small>Всього</small></div>
+    </div>
+    <div class="st-btns">
+      <button class="up" data-k="up" ${stBusy ? 'disabled' : ''}>+ З допродажем</button>
+      <button class="no" data-k="no" ${stBusy ? 'disabled' : ''}>+ Без допродажу</button>
+    </div>
+    ${pending ? `<div class="st-confirm"><p>Зарахувати 1 замовлення «${pending === 'up' ? 'З допродажем' : 'Без допродажу'}»?</p>
+      <div><button class="ok" id="stOk">Підтвердити</button><button id="stCancel">Скасувати</button></div></div>` : ''}
+    <button class="st-undo" id="stUndo" ${me.last && !stBusy ? '' : 'disabled'}>${me.last
+      ? `Скасувати останнє: «${me.last.kind === 'up' ? 'З допродажем' : 'Без допродажу'}» · ще ${Math.ceil(me.last.left / 60)} хв`
+      : 'Скасувати останнє'}</button>
+    <div class="st-err">${err || ''}</div>
+    <p class="st-note">Після кожного оформленого замовлення відмітьте, чи був допродаж. Зони: до 69,9% червона, 70–79,9% жовта, від 80% зелена.</p>`;
+  body.querySelectorAll('.st-btns button').forEach(b => b.onclick = () => { pending = b.dataset.k; renderStats(); $('#stOk').focus(); });
+  if (pending){
+    $('#stOk').onclick = () => sendStat('add', pending);
+    $('#stCancel').onclick = () => { pending = null; renderStats(); };
+  }
+  $('#stUndo').onclick = () => sendStat('undo');
+  clearTimeout(undoTimer);
+  if (me.last) undoTimer = setTimeout(() => { if (me.last){ me.last.left -= 30; if (me.last.left <= 0) me.last = null; renderStats(); } }, 30000);
 }
-function renderTeam(){
-  const box = $('#teamPop');
-  if (!document.body.classList.contains('team-open')) return;
-  const rows = team ? team.team.slice().sort((a, b) => (pctOf(b.up, b.no) ?? -1) - (pctOf(a.up, a.no) ?? -1)) : [];
-  box.innerHTML = `<header><div><h3>Статистика команди</h3><small>${team ? 'Сьогодні, ' + team.date + ' · оновлюється щохвилини' : 'Завантаження…'}</small></div>
-      <button class="x" id="tpX" aria-label="Закрити">×</button></header>
+
+async function sendStat(a, k){
+  if (stBusy) return;
+  stBusy = true; pending = null;
+  // Миттєво показуємо результат, сервер підтверджує
+  const prev = { ...me };
+  if (a === 'add'){ me[k] += 1; me.last = { kind: k, left: 600 }; }
+  else if (me.last){ me[me.last.kind] = Math.max(0, me[me.last.kind] - 1); me.last = null; }
+  updateTab(); renderStats();
+  try {
+    const d = await api(a === 'add' ? { a, k } : { a });
+    if (d.error) throw new Error(d.error);
+    me = d;
+    toast(a === 'add' ? 'Зараховано ✓' : 'Скасовано');
+  } catch(e){
+    me = prev;
+    stBusy = false; updateTab(); renderStats('Не вдалося зберегти. Спробуйте ще раз.');
+    return;
+  }
+  stBusy = false; updateTab(); renderStats();
+}
+
+function renderTeam(body, err){
+  if (!team){ body.innerHTML = '<p class="st-note">Завантаження…</p>' + (err ? `<div class="st-err">${err}</div>` : ''); return; }
+  $('#stSub').textContent = 'Сьогодні, ' + team.date + ' · оновлюється щохвилини';
+  const rows = team.team.slice().sort((a, b) => (pctOf(b.up, b.no) ?? -1) - (pctOf(a.up, a.no) ?? -1));
+  const tu = rows.reduce((s, r) => s + r.up, 0), tn = rows.reduce((s, r) => s + r.no, 0), tp = pctOf(tu, tn);
+  body.innerHTML = `
+    <div class="${zoneOf(tp)}"><div class="st-pct"><b>${fmtPct(tp)}</b><span>${tp === null ? 'Сьогодні ще немає замовлень' : 'по всій команді · ' + (tu + tn) + ' замовл.'}</span></div></div>
     ${rows.length ? `<table class="st-team"><thead><tr><th>Менеджер</th><th>З доп.</th><th>Без</th><th>Всього</th><th>%</th></tr></thead><tbody>
       ${rows.map(r => { const p = pctOf(r.up, r.no); return `<tr><td></td><td>${r.up}</td><td>${r.no}</td><td>${r.up + r.no}</td><td><span class="pill ${zoneOf(p)}">${fmtPct(p)}</span></td></tr>`; }).join('')}
-    </tbody></table>` : (team ? '<p class="st-note">Сьогодні менеджери ще нічого не відмічали.</p>' : '')}
+    </tbody></table>` : '<p class="st-note">Менеджери ще нічого не відмічали сьогодні.</p>'}
     <div class="st-legend"><span class="z-red"><i></i>до 69,9%</span><span class="z-yellow"><i></i>70–79,9%</span><span class="z-green"><i></i>80–100%</span></div>
-    ${stErr ? `<p class="st-note">${stErr}</p>` : ''}`;
-  box.querySelectorAll('.st-team tbody td:first-child').forEach((td, i) => td.textContent = rows[i].login);
-  $('#tpX').onclick = toggleTeam;
+    <div class="st-err">${err || ''}</div>
+    <button class="st-refresh" id="stRefresh">Оновити зараз</button>`;
+  body.querySelectorAll('.st-team tbody td:first-child').forEach((td, i) => td.textContent = rows[i].login);
+  $('#stRefresh').onclick = refreshStats;
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if (document.body.classList.contains('team-open')) toggleTeam(); if (pending){ pending = null; renderDock(); } } });
 
+$('#stTab').onclick = () => document.body.classList.contains('st-open') ? closeStats() : openStats();
+$('#stClose').onclick = closeStats;
+$('#stBack').onclick = closeStats;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('st-open')) closeStats(); });
 
 // ---- Вхід через Firebase ----
 firebase.initializeApp(firebaseConfig);
@@ -887,7 +878,7 @@ auth.onAuthStateChanged(user => {
     document.body.className = 'auth-out';
     started = false;
     items = []; current = null;
-    document.body.classList.remove('team-open'); clearInterval(teamTimer); clearTimeout(retryTimer); role = null; me = null; team = null; pending = null; queue = []; lastLocal = null; renderDock();
+    closeStats(); role = null; me = null; team = null; updateTab();
     try { localStorage.removeItem(LS_KEY); } catch(e){}
     history.replaceState(null, '', location.pathname + location.search);
     $('#list').innerHTML = ''; $('#main').innerHTML = '';
