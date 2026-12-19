@@ -19,7 +19,7 @@
     appId: "1:584036222115:web:b92eff81615a744d12ab16"
   };
   const LOGIN_DOMAIN = 'pointff.app'; // логін "vladislav" = vladislav@pointff.app у Firebase
-  const API_URL = 'https://script.google.com/macros/s/AKfycbz4cziRZjC6hISL7l4SYyLggOQYF20BkmCE2qRIR0hc185NLdFjb2CD95odWmC-rH8q6A/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwDKzfzzNSdHePX_RO8zbyCfaqdBNqysZIgtTOAg_C7Js6EenKA8xf0_VIeYRjF9ZLvTQ/exec';
 </script>
 <style>
 /* ===== АКЦЕНТНИЙ КОЛІР (на складі — помаранчевий) ===== */
@@ -193,6 +193,31 @@ body{-webkit-font-smoothing:antialiased}
 .theme-btn{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--muted);cursor:pointer}
 .theme-btn:hover{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .theme-btn svg{width:17px;height:17px}
+/* Проєкт: кольорова плашка + меню. Кожен проєкт має свій колір сайту */
+:root[data-proj="ss"]{--accent:#f59e0b;--accent-ink:#1c1303;--accent-soft:color-mix(in srgb,var(--accent) 13%,transparent)}
+:root[data-proj="ss"][data-theme="light"]{--accent:#b45309;--accent-ink:#ffffff;--accent-soft:color-mix(in srgb,var(--accent) 10%,transparent)}
+:root[data-proj="ppc"]{--accent:#a78bfa;--accent-ink:#160d2b;--accent-soft:color-mix(in srgb,var(--accent) 14%,transparent)}
+:root[data-proj="ppc"][data-theme="light"]{--accent:#7c3aed;--accent-ink:#ffffff;--accent-soft:color-mix(in srgb,var(--accent) 10%,transparent)}
+.pid{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.num{max-width:min(320px,60vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not(.auth-out):not(.auth-wait)::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;background:var(--accent);z-index:40;pointer-events:none}
+.side .brand{flex-wrap:wrap}
+.pj{position:relative;order:3;flex:1 0 100%;margin:14px 0 -4px}
+.pj-btn{width:100%;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:11px;background:var(--accent-soft);color:var(--ink);font-size:14px;font-weight:800;cursor:pointer;text-align:left}
+.pj-btn:hover{border-color:var(--accent)}
+.pj-btn small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.pj-btn .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--accent)}
+.pj-btn svg{flex:none;width:14px;height:14px;color:var(--muted);transition:transform .15s}
+.pj.open .pj-btn svg{transform:rotate(180deg)}
+.pj-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.pj-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:25;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 14px 34px rgba(0,0,0,.4);display:none}
+:root[data-theme="light"] .pj-menu{box-shadow:0 14px 34px rgba(20,30,50,.15)}
+.pj.open .pj-menu{display:block}
+.pj-menu button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 10px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+.pj-menu button:hover{background:var(--panel2)}
+.pj-menu button[aria-selected="true"]{background:var(--panel2)}
+.pj-menu button .ck{margin-left:auto;color:var(--muted);font-size:13px}
+@media (max-width:800px){ .head{padding:14px 16px 10px} .side .brand{flex-wrap:nowrap;gap:10px;margin-bottom:12px} .pj{order:0;flex:1 1 auto;max-width:240px;margin:0 0 0 auto} .pj-btn{padding:7px 10px} .pj-btn small{display:none} }
 .shop{box-shadow:none;border-radius:12px;font-weight:700}
 .shop:hover{filter:none;background:color-mix(in srgb,var(--accent) 88%,#000)}
 :root[data-theme="light"] .shop:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
@@ -241,72 +266,95 @@ body.auth-wait #login{display:none}
 .hello blockquote{margin:0;max-width:640px;font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
 .hello p{margin:18px 0 0;color:var(--muted);font-size:15px}
 
-/* ===== Статистика ===== */
-.st-tab{position:fixed;right:0;top:50%;z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 7px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--panel);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer;transform:translateY(-50%);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.st-tab span.t{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.03em}
-.st-tab b{padding:3px 5px;border-radius:7px;font-size:11px;font-weight:800;background:var(--panel2);color:var(--muted)}
-.st-tab:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-body.auth-wait .st-tab,body.auth-out .st-tab{display:none}
+/* ===== Статистика: пігулка в кутку ===== */
 .z-red{--z:#ef6b6b}.z-yellow{--z:#e3b341}.z-green{--z:#4cc38a}.z-none{--z:var(--muted)}
 :root[data-theme="light"] .z-red{--z:#c43c3c}
 :root[data-theme="light"] .z-yellow{--z:#a8730e}
 :root[data-theme="light"] .z-green{--z:#18885a}
-.st-tab b.z-red,.st-tab b.z-yellow,.st-tab b.z-green{background:color-mix(in srgb,var(--z) 18%,transparent);color:var(--z)}
-
-#stBack{position:fixed;inset:0;z-index:40;background:rgba(5,8,14,.45);opacity:0;pointer-events:none;transition:opacity .15s}
-#stPanel{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);box-shadow:-16px 0 40px rgba(0,0,0,.3);transform:translateX(102%);transition:transform .2s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
-body.st-open #stBack{opacity:1;pointer-events:auto}
-body.st-open #stPanel{transform:none}
-.st-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 22px 12px}
-.st-head h3{margin:0;font-size:18px;font-weight:800}
-.st-head small{display:block;margin-top:3px;color:var(--muted);font-size:12px;font-weight:600}
-.st-x{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
-.st-body{flex:1;overflow:auto;padding:4px 22px 22px}
-.st-pct{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
-.st-pct b{font-size:52px;font-weight:800;letter-spacing:-.03em;color:var(--z)}
-.st-pct span{font-size:13px;font-weight:700;color:var(--z)}
-.st-bar{position:relative;height:10px;margin:8px 0 6px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,#ef6b6b 30%,transparent) 0 70%,color-mix(in srgb,#e3b341 30%,transparent) 70% 80%,color-mix(in srgb,#4cc38a 30%,transparent) 80%)}
-.st-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--z);transition:width .25s}
-.st-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.st-scale span:nth-child(2){margin-left:58%}.st-scale span:nth-child(3){margin-left:auto;margin-right:8%}
-.st-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
-.st-nums div{padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);text-align:center}
-.st-nums b{display:block;font-size:24px;font-weight:800}
-.st-nums small{color:var(--muted);font-size:12px;font-weight:600}
-.st-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.st-btns button{padding:16px 10px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:800;font-size:15px;line-height:1.25;cursor:pointer}
-.st-btns .up{border-color:color-mix(in srgb,#4cc38a 55%,var(--line));background:color-mix(in srgb,#4cc38a 14%,var(--panel2))}
-.st-btns .no{border-color:color-mix(in srgb,#ef6b6b 45%,var(--line));background:color-mix(in srgb,#ef6b6b 10%,var(--panel2))}
-.st-btns button:disabled{opacity:.5;cursor:wait}
-.st-confirm{margin-top:12px;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:var(--accent-soft)}
-.st-confirm p{margin:0 0 12px;font-weight:700}
-.st-confirm div{display:flex;gap:8px}
-.st-confirm button{flex:1;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;cursor:pointer}
-.st-confirm .ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.st-undo{width:100%;margin-top:12px;padding:11px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--muted);font-weight:700;cursor:pointer}
-.st-undo:hover:not(:disabled){color:var(--ink);border-color:var(--muted)}
-.st-undo:disabled{opacity:.45;cursor:default}
-.st-note{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
-.st-err{min-height:18px;margin-top:10px;color:#f08a8a;font-size:13px;font-weight:600}
-.st-team{width:100%;border-collapse:collapse;font-size:14px}
-.st-team th{padding:8px 6px;color:var(--muted);font-size:11px;font-weight:700;text-align:right;border-bottom:1px solid var(--line)}
+main{padding-bottom:40px;padding-right:72px}
+/* Таблетка стоїть по центру правого поля: між карткою «Рятування» і смугою прокрутки однаковий відступ */
+.pill-dock{position:fixed;right:calc(var(--sbw,0px) + 19px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30}
+body.auth-wait .pill-dock,body.auth-out .pill-dock{display:none}
+/* Згорнута вертикальна таблетка */
+.pd-mini{display:flex;flex-direction:column;align-items:center;gap:7px;width:62px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+:root[data-theme="light"] .pd-mini,:root[data-theme="light"] .pd-card{box-shadow:0 12px 30px rgba(20,30,50,.15)}
+.pd-mini:hover{border-color:color-mix(in srgb,var(--z) 55%,var(--line))}
+.pd-mini .pct{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--z);background:color-mix(in srgb,var(--z) 16%,transparent);border:2px solid color-mix(in srgb,var(--z) 55%,transparent)}
+.pd-mini .c{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:800}
+.pd-mini .c i{width:7px;height:7px;border-radius:50%}
+.pd-mini .c.up i{background:#4cc38a}.pd-mini .c.no i{background:#ef6b6b}
+.pd-mini .chev{font-size:11px;color:var(--muted);line-height:1}
+.pd-mini .sync{font-size:11px;color:var(--muted)}
+.pd-mini .pd-pj{max-width:100%;padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:800;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-pjt{color:var(--accent);font-weight:800}
+.tp-pj{display:flex;align-items:center;gap:7px;margin:14px 0 6px;font-size:14px;font-weight:800;color:var(--c)}
+.tp-pj small{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted)}
+body.st-open .pd-mini{display:none}
+/* Розгорнута картка */
+.pd-card{display:none;width:236px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+body.st-open .pd-card{display:block}
+.pd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pd-big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--z);font-variant-numeric:tabular-nums}
+.pd-top small{display:block;margin-top:5px;color:var(--muted);font-size:11px;font-weight:600}
+.pd-close{flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--ink);font-size:14px;cursor:pointer}
+.pd-bar{height:6px;margin:12px 0;border-radius:4px;background:var(--line);overflow:hidden}
+.pd-bar i{display:block;height:100%;background:var(--z)}
+.pd-counts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.pd-counts div{padding:8px;border-radius:12px;background:var(--panel2);text-align:center}
+.pd-counts b{display:block;font-size:19px;font-weight:800}
+.pd-counts small{font-size:11px;color:var(--muted);font-weight:600}
+.pd-counts .up b{color:#4cc38a}.pd-counts .no b{color:#ef6b6b}
+:root[data-theme="light"] .pd-counts .up b{color:#18885a}
+:root[data-theme="light"] .pd-counts .no b{color:#c43c3c}
+.pd-act{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.pd-act .ic{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;color:#fff}
+.pd-act.up{border-color:color-mix(in srgb,#4cc38a 55%,var(--line));background:color-mix(in srgb,#4cc38a 14%,var(--panel2))}
+.pd-act.up .ic{background:#2f9e6c}
+.pd-act.no{border-color:color-mix(in srgb,#ef6b6b 45%,var(--line));background:color-mix(in srgb,#ef6b6b 10%,var(--panel2))}
+.pd-act.no .ic{background:#c84b4b}
+.pd-act:hover{filter:brightness(1.1)}
+.pd-undo{width:100%;margin-top:8px;padding:9px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:12px;cursor:pointer}
+.pd-undo:not(:disabled):hover{color:var(--ink);border-color:var(--muted)}
+.pd-undo:disabled{opacity:.4;cursor:default}
+.pd-ask{margin-top:6px;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:var(--accent-soft)}
+.pd-ask p{margin:0 0 10px;font-weight:700;font-size:14px;line-height:1.35}
+.pd-ask div{display:flex;gap:6px}
+.pd-ask button{flex:1;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.pd-ask .yes{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* Команда (для керівника) */
+.team-pop{position:fixed;right:calc(var(--sbw,0px) + 19px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:31;width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 60px);overflow-y:auto;overflow-x:hidden;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 16px 40px rgba(0,0,0,.4);display:none}
+body.team-open .team-pop{display:block}
+.team-pop header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.team-pop h3{margin:0;font-size:17px;font-weight:800}
+.team-pop header small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.team-pop .x{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--ink);font-size:17px;cursor:pointer}
+.st-team{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.st-team col.n{width:auto}.st-team col.v{width:74px}.st-team col.s{width:52px}.st-team col.p{width:82px}
+.st-team th{padding:8px 4px;color:var(--muted);font-size:11px;font-weight:700;text-align:right;border-bottom:1px solid var(--line)}
 .st-team th:first-child,.st-team td:first-child{text-align:left}
-.st-team td{padding:12px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.st-team td:first-child{font-weight:700}
-.pill{display:inline-block;min-width:58px;padding:3px 8px;border-radius:999px;font-weight:800;font-size:13px;text-align:center;color:var(--z);background:color-mix(in srgb,var(--z) 16%,transparent)}
-.st-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 0;font-size:12px;color:var(--muted)}
+.st-team td{padding:12px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.st-team td:first-child{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-team tfoot td{padding-top:14px;border-top:2px solid var(--line);border-bottom:0;font-weight:800}
+.st-team tfoot .pill{font-size:15px}
+.pill{display:inline-block;min-width:64px;padding:3px 8px;border-radius:999px;font-weight:800;font-size:14px;text-align:center;color:var(--z);background:color-mix(in srgb,var(--z) 16%,transparent)}
+.st-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0;font-size:11px;color:var(--muted)}
 .st-legend span{display:inline-flex;align-items:center;gap:5px}
-.st-legend i{width:9px;height:9px;border-radius:50%;background:var(--z)}
-.st-refresh{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
-main{padding-right:34px}
+.st-legend i{width:8px;height:8px;border-radius:50%;background:var(--z)}
+.st-note{margin:8px 0 0;color:var(--muted);font-size:12px}
 @media (max-width:800px){
-  main{padding-right:30px}
-  .st-tab{gap:6px;padding:10px 3px;font-size:10px;border-radius:10px 0 0 10px}
-  .st-tab b{padding:2px 3px;font-size:10px}
-  #stPanel{top:auto;left:0;width:100%;max-height:92vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(102%)}
-  .st-pct b{font-size:44px}
+  main{padding-bottom:110px;padding-right:0}
+  .pill-dock{right:calc(var(--sbw,0px) + 10px);bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .pd-mini{width:56px;gap:6px;padding:8px 5px 7px}
+  .pd-mini .pct{width:44px;height:44px;font-size:12px}
+  body.st-open .pill-dock{left:10px}
+  .pd-card{width:auto}
+  .pd-act{padding:14px}
+  .team-pop{padding:16px 14px}
+  .st-team{font-size:14px}
+  .st-team col.v{width:66px}.st-team col.s{width:40px}.st-team col.p{width:72px}
+  .pill{min-width:58px;font-size:13px}
+  .team-pop{right:10px;left:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 }
-@media (prefers-reduced-motion:reduce){ #stPanel,#stBack,.st-bar i{transition:none} }
 </style>
 </head>
 <body class="auth-wait">
@@ -324,7 +372,7 @@ main{padding-right:34px}
 <div class="app">
   <aside class="side">
     <div class="head">
-      <div class="brand"><b>LUMO<em>.</em><span style="color:var(--accent)">CC</span></b><button class="theme-btn" id="themeBtn" title="Змінити тему"></button></div>
+      <div class="brand"><b>LUMO<em>.</em><span style="color:var(--accent)">CC</span></b><div class="pj" id="proj"></div><button class="theme-btn" id="themeBtn" title="Змінити тему"></button></div>
       <input id="q" type="search" placeholder="Пошук: ID або назва" autocomplete="off">
     </div>
     <ul id="list"></ul>
@@ -334,12 +382,8 @@ main{padding-right:34px}
   <main id="main"><div class="empty">Оберіть товар зі списку.</div></main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<button class="st-tab" id="stTab" aria-controls="stPanel" aria-expanded="false"><span class="t" id="stTabT">Моя статистика</span><b id="stTabPct">—</b></button>
-<div id="stBack"></div>
-<aside id="stPanel" role="dialog" aria-modal="true" aria-labelledby="stTitle" aria-hidden="true">
-  <div class="st-head"><div><h3 id="stTitle">Моя статистика</h3><small id="stSub">Сьогодні</small></div><button class="st-x" id="stClose" aria-label="Закрити">×</button></div>
-  <div class="st-body" id="stBody"></div>
-</aside>
+<div class="pill-dock" id="dock" role="group" aria-label="Моя статистика за сьогодні"></div>
+<div class="team-pop" id="teamPop" role="dialog" aria-label="Статистика команди"></div>
 <div id="pop" role="dialog" aria-label="Картка товару"></div>
 
 <script>
@@ -350,7 +394,47 @@ const FRESH_DAYS = 7; // скільки днів показувати мітку
 const isFresh = i => i.updatedAt && (Date.now() - new Date(i.updatedAt)) < FRESH_DAYS * 864e5;
 const fmtDate = d => new Date(d).toLocaleDateString('uk-UA', { day:'2-digit', month:'2-digit' });
 
-const LS_KEY = 'kc-data-v1';
+// Проєкти (ключі такі самі, як у PROJECTS в Apps Script)
+const PROJECTS = [ { key:'bull', title:'Bull', short:'Bull', color:'#5aa9e6' }, { key:'ss', title:'SSdivision', short:'SS', color:'#f59e0b' },
+                   { key:'ppc', title:'PPC', short:'PPC', color:'#a78bfa', article:true } ];   // PPC: артикули замість ID
+const idWord = () => projOf(project).article ? 'артикул' : 'ID';
+let project = 'bull';
+try { const s = localStorage.getItem('kc-proj'); if (PROJECTS.some(p => p.key === s)) project = s; } catch(e){}
+document.documentElement.setAttribute('data-proj', project);
+const projTitle = () => PROJECTS.find(p => p.key === project).title;
+const lsKey = () => 'kc-data-v3-' + project; // збережена копія для кожного проєкту окремо
+
+const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const projOf = k => PROJECTS.find(p => p.key === k);
+function renderProj(){
+  document.documentElement.setAttribute('data-proj', project);
+  const box = $('#proj'), P = projOf(project);
+  box.innerHTML = `<button type="button" class="pj-btn" id="pjBtn" aria-haspopup="listbox" aria-expanded="false" title="Змінити проєкт">
+      <small>Проєкт</small><span class="pj-dot" style="--c:${P.color}"></span><span class="t"></span>${CHEV}</button>
+    <div class="pj-menu" role="listbox" aria-label="Проєкти">${PROJECTS.map(p => `<button type="button" role="option" data-p="${p.key}" aria-selected="${p.key === project}"><span class="pj-dot" style="--c:${p.color}"></span><span class="t"></span>${p.key === project ? '<span class="ck">✓</span>' : ''}</button>`).join('')}</div>`;
+  box.querySelector('.pj-btn .t').textContent = P.title;
+  $('#q').placeholder = 'Пошук: ' + idWord() + ' або назва';
+  box.querySelectorAll('.pj-menu button').forEach(b => { b.querySelector('.t').textContent = projOf(b.dataset.p).title; b.onclick = () => { setProjMenu(false); switchProject(b.dataset.p); }; });
+  $('#pjBtn').onclick = () => setProjMenu(!box.classList.contains('open'));
+}
+function setProjMenu(v){ const box = $('#proj'); box.classList.toggle('open', v); $('#pjBtn').setAttribute('aria-expanded', v); }
+document.addEventListener('click', e => { if (!e.target.closest('#proj') && $('#proj').classList.contains('open')) setProjMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#proj').classList.contains('open')) setProjMenu(false); });
+
+function switchProject(key){
+  if (key === project) return;
+  project = key;
+  try { localStorage.setItem('kc-proj', key); } catch(e){}
+  renderProj();
+  items = []; crossSell = []; csCat = 'all'; current = null; lastText = null;
+  $('#q').value = '';
+  history.replaceState(null, '', location.pathname + location.search);
+  $('#list').innerHTML = ''; $('#status').textContent = 'Завантаження…';
+  showEmpty();
+  load();
+  setOpen(false); renderTeam(); // статистика — свого проєкту
+  toast('Проєкт: ' + projTitle());
+}
 
 // ---- Тема: темна / світла (запам'ятовується) ----
 const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -365,35 +449,59 @@ try { theme = localStorage.getItem('kc-theme') || 'dark'; } catch(e){}
 applyTheme(theme);
 $('#themeBtn').onclick = () => { theme = theme === 'light' ? 'dark' : 'light'; applyTheme(theme); try { localStorage.setItem('kc-theme', theme); } catch(e){} };
 
+let lastText = null, refreshTimer = null;
+const REFRESH_MS = 5 * 60000; // сайт сам перевіряє нові товари кожні 5 хв, навіть якщо вкладку не оновлювали
+
 async function load(){
   // 1) миттєво показуємо збережену копію з минулого разу
-  let cached = null;
-  try { cached = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch(e){}
-  if (cached && cached.items && cached.items.length) applyData(JSON.parse(localStorage.getItem(LS_KEY)));
-  // 2) тихо підтягуємо свіжі дані
+  try { lastText = localStorage.getItem(lsKey()); } catch(e){ lastText = null; }
+  try { const c = JSON.parse(lastText || 'null'); if (c && c.items && c.items.length) applyData(c); else lastText = null; } catch(e){ lastText = null; }
+  // 2) тихо підтягуємо свіжі дані і далі перевіряємо їх регулярно
+  await fetchFresh();
+  clearInterval(refreshTimer);
+  refreshTimer = setInterval(fetchFresh, REFRESH_MS);
+}
+
+async function fetchFresh(){
+  if (!firebase.auth().currentUser) return;
+  const proj = project; // якщо поки вантажили, перемкнули проєкт — відповідь ігноруємо
   try{
     let data, text;
     for (let attempt = 0; attempt < 2; attempt++){
       const token = await firebase.auth().currentUser.getIdToken(attempt > 0);
-      const res = await fetch(API_URL + '?t=' + encodeURIComponent(token));
+      const res = await fetch(API_URL + '?p=' + proj + '&t=' + encodeURIComponent(token));
       text = await res.text();
       data = JSON.parse(text);
       if (data.error !== 'auth') break;
     }
+    if (proj !== project) return;
     if (data.error === 'auth'){
       await firebase.auth().signOut();
       $('#lgErr').textContent = 'Таблиця не підтвердила вхід (' + (data.reason || 'auth') + ').';
       return;
     }
-    if (!data.items || !data.items.length) throw new Error(data.error || 'empty');
-    try { localStorage.setItem(LS_KEY, text); } catch(e){}
-    const same = cached && JSON.stringify(cached.items) === JSON.stringify(data.items)
-                       && JSON.stringify(cached.crossSell) === JSON.stringify(data.crossSell);
-    if (same) setStatus(data); else applyData(data);
+    if (data.error || !data.items) throw new Error(data.error || 'empty');
+    if (!data.items.length){ // проєкт ще не заповнений — це не помилка
+      if (lastText) return;  // порожня відповідь не затирає збережені товари
+      items = []; crossSell = []; renderList(); if (!current) showEmpty();
+      $('#status').textContent = `У проєкті ${projTitle()} поки немає товарів.`;
+      return;
+    }
+    try { localStorage.setItem(lsKey(), text); } catch(e){}
+    const old = lastText ? JSON.parse(lastText) : null;
+    const same = old && JSON.stringify(old.items) === JSON.stringify(data.items)
+                     && JSON.stringify(old.crossSell) === JSON.stringify(data.crossSell);
+    const added = old ? data.items.length - old.items.length : 0;
+    lastText = text;
+    if (same) setStatus(data);
+    else { applyData(data); if (old && added > 0) toast('Додано нових товарів: ' + added); }
   }catch(e){
-    $('#status').textContent = cached ? 'Немає зв\'язку з таблицею — показано збережену версію.' : 'Не вдалося завантажити скрипти. Перевірте доступ «Усі» у розгортанні Apps Script.';
+    if (proj !== project) return;
+    $('#status').textContent = lastText ? 'Немає зв\'язку з таблицею — показано збережену версію.' : 'Не вдалося завантажити скрипти. Перевірте доступ «Усі» у розгортанні Apps Script.';
   }
 }
+// Повернулись на вкладку після перерви — одразу перевіряємо, чи нема нового
+document.addEventListener('visibilitychange', () => { if (!document.hidden && firebase.auth().currentUser) fetchFresh(); });
 
 function setStatus(data){
   $('#status').textContent = `Товарів: ${items.length} · дані від ${new Date(data.updated).toLocaleString('uk-UA')}`;
@@ -401,10 +509,12 @@ function setStatus(data){
 
 function applyData(data){
   const keepKey = current && current.key, keepStage = stage;
+  const seenKeys = new Set();
   items = (data.items || []).map((it, idx) => {
-    const m = String(it.name || '').match(/^\s*(\d+)\s*[-–—]\s*(.+)$/);
+    const m = !data.article && String(it.name || '').match(/^\s*(\d+)\s*[-–—]\s*(.+)$/);
     if (m){ it.id = m[1]; it.name = m[2].trim(); }
-    it.key = it.id || ('n' + idx);
+    it.key = it.id && !seenKeys.has(it.id) ? it.id : (it.id || 'n') + '~' + idx;   // однаковий артикул двічі — не плутаємо
+    seenKeys.add(it.key);
     const r = (it.stages || []).findIndex(st => /рятув/i.test(st.title));
     if (r >= 0){ it.rescue = it.stages[r].html; it.stages.splice(r, 1); }
     // Об'єднані етапи
@@ -412,7 +522,9 @@ function applyData(data){
     mergeStages(it, /покращ/i, /дотиск/i);     // зліва / справа
     mergeStages(it, /оформ/i, /прощ/i);        // зліва / справа
     return it;
-  }).sort((a, b) => num(a.id) - num(b.id));
+  });
+  // Числові ID — за зростанням; артикули (PPC) — як у таблиці
+  if (!data.article) items.sort((a, b) => (num(a.id) - num(b.id)) || 0);
   crossSell = data.crossSell || [];
   setStatus(data);
   renderList();
@@ -441,7 +553,7 @@ const QUOTES = [
 function showEmpty(){
   current = null; stage = 0; hidePop();
   const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
-  $('#main').innerHTML = `<div class="hello"><blockquote>«${q}»</blockquote><p>Оберіть товар зі списку зліва або знайдіть його за ID чи назвою.</p></div>`;
+  $('#main').innerHTML = `<div class="hello"><blockquote>«${q}»</blockquote><p>Проєкт <b>${projTitle()}</b>. Оберіть товар зі списку зліва або знайдіть його за ${projOf(project).article ? 'артикулом' : 'ID'} чи назвою.</p></div>`;
   renderList();
 }
 
@@ -460,9 +572,10 @@ function renderList(){
   items.filter(i => !q || (i.id + ' ' + i.name).toLowerCase().includes(q)).forEach(i => {
     const li = document.createElement('li');
     const b = document.createElement('button');
-    b.innerHTML = '<span class="pid" aria-label="Скопіювати ID"></span><span class="pname"></span>';
+    b.innerHTML = '<span class="pid"></span><span class="pname"></span>';
     const pid = b.querySelector('.pid');
     pid.textContent = i.id || '—';
+    pid.setAttribute('aria-label', 'Скопіювати ' + idWord() + ' ' + (i.id || ''));
     if (i.id) pid.onclick = e => { e.stopPropagation(); copyId(i.id, pid); };
     b.querySelector('.pname').textContent = i.name;
     if (isFresh(i)){ const u = document.createElement('span'); u.className = 'upd'; u.textContent = 'Оновлено'; b.appendChild(u); }
@@ -498,7 +611,7 @@ function renderMain(){
   const i = current, total = i.stages.length;
   $('#main').innerHTML = `
     <div class="top">
-      <div class="title">${i.id ? '<button class="num" aria-label="Скопіювати ID"></button>' : ''}<h2 class="nm"></h2>${isFresh(i) ? `<span class="upd-big">Оновлено ${fmtDate(i.updatedAt)}</span>` : ''}</div>
+      <div class="title">${i.id ? '<button class="num" aria-label="Скопіювати ${idWord()}"></button>' : ''}<h2 class="nm"></h2>${isFresh(i) ? `<span class="upd-big">Оновлено ${fmtDate(i.updatedAt)}</span>` : ''}</div>
       ${i.link ? `<a class="shop" href="${i.link}" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
         Відкрити сторінку товару</a>` : ''}
@@ -703,14 +816,36 @@ document.addEventListener('click', e => { if (!pop.contains(e.target) && !e.targ
 $('main').addEventListener('scroll', hidePop);
 
 $('#q').addEventListener('input', renderList);
+// Ширина смуги прокрутки (у різних браузерах різна), щоб таблетка не прилипала до неї
+const setSbw = () => { const m = $('main'); document.documentElement.style.setProperty('--sbw', (m.offsetWidth - m.clientWidth) + 'px'); };
+window.addEventListener('resize', setSbw);
+new ResizeObserver(setSbw).observe($('main'));
 document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || document.body.classList.contains('st-open')) return;
+  if (e.target.tagName === 'INPUT') return;
   if (e.key === 'ArrowRight') go(stage + 1);
   if (e.key === 'ArrowLeft') go(stage - 1);
 });
 
-// ===================== СТАТИСТИКА =====================
-let role = null, me = null, team = null, stBusy = false, pending = null, teamTimer = null, undoTimer = null;
+// ===================== СТАТИСТИКА (пігулка в кутку) =====================
+// Менеджер нічого не чекає: натиснув — цифри змінились миттєво, а в таблицю дані йдуть у фоні.
+// Якщо інтернет зник, дії зберігаються в браузері й відправляться самі, щойно зв'язок повернеться.
+let role = null, me = null, team = null, pending = null, pendTimer = null, teamTimer = null, undoTimer = null, stErr = '';
+let queue = [], lastLocal = {}, flushing = false, inflight = null, retryTimer = null, offlineWarned = false, srvSnap = null;
+const UNDO_MS = 10 * 60000;
+const qKey = () => 'kc-q-' + (firebase.auth().currentUser || {}).email;
+const saveQ = () => { try { localStorage.setItem(qKey(), JSON.stringify({ queue, lastLocal, srvSnap })); } catch(e){} };
+const loadQ = () => {
+  try {
+    const o = JSON.parse(localStorage.getItem(qKey()) || '{}');
+    queue = (o.queue || []).map(op => ({ ...op, p: op.p || 'bull' }));         // старі відмітки — це Bull
+    lastLocal = o.lastLocal && !o.lastLocal.kind ? o.lastLocal : (o.lastLocal ? { bull: o.lastLocal } : {});
+    srvSnap = o.srvSnap && o.srvSnap.stats ? o.srvSnap : null;
+  } catch(e){ queue = []; lastLocal = {}; srvSnap = null; }
+};
+const todayStr = () => new Date().toLocaleDateString('uk-UA', { timeZone: 'Europe/Kiev', day: '2-digit', month: '2-digit', year: 'numeric' });
+const snap = d => { srvSnap = { stats: d.stats, date: d.date }; saveQ(); };
+const M = () => (me && me.stats && me.stats[project]) || { up: 0, no: 0 };   // цифри поточного проєкту
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 async function api(params){
   for (let attempt = 0; attempt < 2; attempt++){
@@ -724,137 +859,196 @@ async function api(params){
 
 const pctOf = (up, no) => (up + no) ? up / (up + no) * 100 : null;
 const zoneOf = p => p === null ? 'z-none' : p < 70 ? 'z-red' : p < 80 ? 'z-yellow' : 'z-green';
-const zoneText = p => p === null ? 'Ще немає замовлень' : p < 70 ? 'Червона зона' : p < 80 ? 'Жовта зона' : 'Зелена зона';
 const fmtPct = p => p === null ? '—' : (Math.round(p * 10) / 10).toLocaleString('uk-UA') + '%';
+const KIND = { up: 'Є допродаж', no: 'Без допродажу' };
+// Як показувати менеджерів у статистиці команди (логін → ім'я). Новий логін без імені покажеться як є.
+const NAMES = { masha: 'Маша', artem: 'Артем', anastasia: 'Анастасія', lilia: 'Лілія' };
+const LL = () => lastLocal && lastLocal[project];
+const canUndo = () => !!LL() && Date.now() - LL().ts < UNDO_MS;
+
+// Серверні цифри + ще не відправлені дії
+function applyQueue(srvStats, date){
+  const st = {};
+  PROJECTS.forEach(p => { const v = (srvStats || {})[p.key] || {}; st[p.key] = { up: v.up || 0, no: v.no || 0 }; });
+  queue.forEach(op => { const m = st[op.p]; if (!m) return; if (op.a === 'add') m[op.k]++; else if (op.k) m[op.k] = Math.max(0, m[op.k] - 1); });
+  return { stats: st, date };
+}
 
 async function initStats(){
+  loadQ();
   try {
     const d = await api({ a: 'me' });
     if (d.error) throw new Error(d.error);
     role = d.role;
-    if (role === 'manager'){ me = d; }
-    $('#stTabT').textContent = role === 'admin' ? 'Статистика команди' : 'Моя статистика';
-    $('#stTitle').textContent = role === 'admin' ? 'Статистика команди' : 'Моя статистика';
-    updateTab();
-  } catch(e){ /* кнопка лишиться з «—», спробуємо при відкритті */ }
-}
-
-function updateTab(){
-  const b = $('#stTabPct');
-  if (role === 'manager' && me){
-    const p = pctOf(me.up, me.no);
-    b.textContent = fmtPct(p); b.className = zoneOf(p);
-  } else { b.textContent = role === 'admin' ? '👥' : '—'; b.className = ''; }
-}
-
-function openStats(){
-  document.body.classList.add('st-open');
-  $('#stTab').setAttribute('aria-expanded', 'true');
-  $('#stPanel').setAttribute('aria-hidden', 'false');
-  pending = null;
-  renderStats();
-  refreshStats();
-  if (role === 'admin'){ clearInterval(teamTimer); teamTimer = setInterval(refreshStats, 60000); }
-  setTimeout(() => $('#stClose').focus(), 50);
-}
-function closeStats(){
-  document.body.classList.remove('st-open');
-  $('#stTab').setAttribute('aria-expanded', 'false');
-  $('#stPanel').setAttribute('aria-hidden', 'true');
-  clearInterval(teamTimer); pending = null;
-}
-
-async function refreshStats(){
-  try {
-    if (!role) await initStats();
-    const d = await api({ a: role === 'admin' ? 'team' : 'me' });
-    if (d.error) throw new Error(d.error);
-    if (role === 'admin') team = d; else me = d;
-    updateTab(); renderStats();
-  } catch(e){ renderStats('Не вдалося оновити статистику. Перевірте інтернет.'); }
-}
-
-function renderStats(err){
-  const body = $('#stBody');
-  if (!document.body.classList.contains('st-open')) return;
-  if (role === 'admin') return renderTeam(body, err);
-  if (!me){ body.innerHTML = '<p class="st-note">Завантаження…</p>' + (err ? `<div class="st-err">${err}</div>` : ''); return; }
-  $('#stSub').textContent = 'Сьогодні, ' + me.date + ' · обнуляється о 00:00';
-  const p = pctOf(me.up, me.no), z = zoneOf(p);
-  body.innerHTML = `
-    <div class="${z}">
-      <div class="st-pct"><b>${fmtPct(p)}</b><span>${zoneText(p)}</span></div>
-      <div class="st-bar"><i style="width:${p === null ? 0 : Math.min(100, p)}%"></i></div>
-      <div class="st-scale"><span>0%</span><span>70%</span><span>80%</span><span>100%</span></div>
-    </div>
-    <div class="st-nums">
-      <div><b>${me.up}</b><small>З допродажем</small></div>
-      <div><b>${me.no}</b><small>Без допродажу</small></div>
-      <div><b>${me.up + me.no}</b><small>Всього</small></div>
-    </div>
-    <div class="st-btns">
-      <button class="up" data-k="up" ${stBusy ? 'disabled' : ''}>+ З допродажем</button>
-      <button class="no" data-k="no" ${stBusy ? 'disabled' : ''}>+ Без допродажу</button>
-    </div>
-    ${pending ? `<div class="st-confirm"><p>Зарахувати 1 замовлення «${pending === 'up' ? 'З допродажем' : 'Без допродажу'}»?</p>
-      <div><button class="ok" id="stOk">Підтвердити</button><button id="stCancel">Скасувати</button></div></div>` : ''}
-    <button class="st-undo" id="stUndo" ${me.last && !stBusy ? '' : 'disabled'}>${me.last
-      ? `Скасувати останнє: «${me.last.kind === 'up' ? 'З допродажем' : 'Без допродажу'}» · ще ${Math.ceil(me.last.left / 60)} хв`
-      : 'Скасувати останнє'}</button>
-    <div class="st-err">${err || ''}</div>
-    <p class="st-note">Після кожного оформленого замовлення відмітьте, чи був допродаж. Зони: до 69,9% червона, 70–79,9% жовта, від 80% зелена.</p>`;
-  body.querySelectorAll('.st-btns button').forEach(b => b.onclick = () => { pending = b.dataset.k; renderStats(); $('#stOk').focus(); });
-  if (pending){
-    $('#stOk').onclick = () => sendStat('add', pending);
-    $('#stCancel').onclick = () => { pending = null; renderStats(); };
-  }
-  $('#stUndo').onclick = () => sendStat('undo');
-  clearTimeout(undoTimer);
-  if (me.last) undoTimer = setTimeout(() => { if (me.last){ me.last.left -= 30; if (me.last.left <= 0) me.last = null; renderStats(); } }, 30000);
-}
-
-async function sendStat(a, k){
-  if (stBusy) return;
-  stBusy = true; pending = null;
-  // Миттєво показуємо результат, сервер підтверджує
-  const prev = { ...me };
-  if (a === 'add'){ me[k] += 1; me.last = { kind: k, left: 600 }; }
-  else if (me.last){ me[me.last.kind] = Math.max(0, me[me.last.kind] - 1); me.last = null; }
-  updateTab(); renderStats();
-  try {
-    const d = await api(a === 'add' ? { a, k } : { a });
-    if (d.error) throw new Error(d.error);
-    me = d;
-    toast(a === 'add' ? 'Зараховано ✓' : 'Скасовано');
+    if (role === 'manager'){
+      snap(d); me = applyQueue(d.stats, d.date);
+      PROJECTS.forEach(p => { const l = d.last && d.last[p.key]; if (!lastLocal[p.key] && l) lastLocal[p.key] = { kind: l.kind, ts: Date.now() - (600 - l.left) * 1000, id: null }; });
+      flush();
+    }
+    else await refreshTeam();
   } catch(e){
-    me = prev;
-    stBusy = false; updateTab(); renderStats('Не вдалося зберегти. Спробуйте ще раз.');
+    // Немає зв'язку — менеджер усе одно може відмічати, відправимо пізніше
+    const login = String((firebase.auth().currentUser || {}).email || '').split('@')[0];
+    role = ['vladislav', 'evgeniy'].indexOf(login) !== -1 ? 'admin' : 'manager';
+    if (role === 'manager'){ me = applyQueue(srvSnap && srvSnap.date === todayStr() ? srvSnap.stats : {}, todayStr()); me.offline = true; }
+    scheduleRetry();
+  }
+  renderDock();
+}
+
+const shortPct = p => p === null ? '—' : Math.round(p) + '%';
+function setOpen(v){
+  document.body.classList.toggle('st-open', v);
+  if (!v){ pending = null; clearTimeout(pendTimer); }
+  renderDock();
+}
+
+function renderDock(){
+  const dock = $('#dock');
+  if (!role){ dock.innerHTML = '<button class="pd-mini z-none" disabled><span class="pct">…</span></button>'; return; }
+  if (role === 'admin'){
+    const rows = teamRows(project), tu = rows.reduce((s, r) => s + r.up, 0), tn = rows.reduce((s, r) => s + r.no, 0), p = pctOf(tu, tn);
+    dock.innerHTML = document.body.classList.contains('team-open') ? '' :
+      `<button class="pd-mini ${zoneOf(p)}" id="pdTeam" aria-label="Статистика команди ${projTitle()}: ${fmtPct(p)}">
+        <span class="pct">${shortPct(p)}</span><span class="c">👥</span><span class="pd-pj">${projOf(project).short}</span></button>`;
+    if ($('#pdTeam')) $('#pdTeam').onclick = toggleTeam;
     return;
   }
-  stBusy = false; updateTab(); renderStats();
+  const m = M(), p = pctOf(m.up, m.no), z = zoneOf(p), undo = canUndo(), short = projOf(project).short;
+  const open = document.body.classList.contains('st-open');
+  const mini = `<button class="pd-mini ${z}" id="pdMini" aria-expanded="${open}" aria-label="Моя статистика ${projTitle()}: ${fmtPct(p)}, з допродажем ${m.up}, без ${m.no}">
+      <span class="pct">${shortPct(p)}</span>
+      <span class="c up"><i></i>${m.up}</span><span class="c no"><i></i>${m.no}</span>
+      ${queue.length && me.offline ? '<span class="sync" title="Чекає на інтернет">⟳</span>' : ''}<span class="pd-pj">${short}</span></button>`;
+  const actions = pending ? `
+      <div class="pd-ask"><p>Зарахувати «${KIND[pending]}»?</p><div><button class="yes" id="pdYes">Так</button><button id="pdNo">Ні</button></div></div>` : `
+      <button class="pd-act up" data-k="up"><span class="ic">✓</span>Є допродаж</button>
+      <button class="pd-act no" data-k="no"><span class="ic">✕</span>Без допродажу</button>
+      <button class="pd-undo" id="pdUndo" ${undo ? '' : 'disabled'}>↶ ${undo ? 'Скасувати: «' + KIND[LL().kind] + '»' : 'Скасувати останнє'}</button>`;
+  dock.innerHTML = mini + `
+    <div class="pd-card ${z}" role="dialog" aria-label="Моя статистика за сьогодні">
+      <div class="pd-top"><div><div class="pd-big">${fmtPct(p)}</div><small>допродаж сьогодні · <b class="pd-pjt">${projTitle()}</b>${queue.length && me.offline ? ' · ⟳ чекає на інтернет' : ''}</small></div>
+        <button class="pd-close" id="pdClose" aria-label="Згорнути">▾</button></div>
+      <div class="pd-bar"><i style="width:${p === null ? 0 : Math.min(100, p)}%"></i></div>
+      <div class="pd-counts"><div class="up"><b>${m.up}</b><small>з допродажем</small></div><div class="no"><b>${m.no}</b><small>без допродажу</small></div></div>
+      ${actions}
+    </div>`;
+  $('#pdMini').onclick = () => setOpen(true);
+  $('#pdClose').onclick = () => setOpen(false);
+  if (pending){
+    $('#pdYes').onclick = () => addStat(pending);
+    $('#pdNo').onclick = () => { pending = null; renderDock(); };
+    if (open) $('#pdYes').focus();
+  } else {
+    dock.querySelectorAll('.pd-act').forEach(b => b.onclick = () => {
+      pending = b.dataset.k; renderDock();
+      clearTimeout(pendTimer); pendTimer = setTimeout(() => { if (pending){ pending = null; renderDock(); } }, 6000);
+    });
+    $('#pdUndo').onclick = undoStat;
+  }
+  clearTimeout(undoTimer);
+  if (undo) undoTimer = setTimeout(() => { if (!pending) renderDock(); }, UNDO_MS - (Date.now() - LL().ts) + 100);
 }
 
-function renderTeam(body, err){
-  if (!team){ body.innerHTML = '<p class="st-note">Завантаження…</p>' + (err ? `<div class="st-err">${err}</div>` : ''); return; }
-  $('#stSub').textContent = 'Сьогодні, ' + team.date + ' · оновлюється щохвилини';
-  const rows = team.team.slice().sort((a, b) => (pctOf(b.up, b.no) ?? -1) - (pctOf(a.up, a.no) ?? -1));
-  const tu = rows.reduce((s, r) => s + r.up, 0), tn = rows.reduce((s, r) => s + r.no, 0), tp = pctOf(tu, tn);
-  body.innerHTML = `
-    <div class="${zoneOf(tp)}"><div class="st-pct"><b>${fmtPct(tp)}</b><span>${tp === null ? 'Сьогодні ще немає замовлень' : 'по всій команді · ' + (tu + tn) + ' замовл.'}</span></div></div>
-    ${rows.length ? `<table class="st-team"><thead><tr><th>Менеджер</th><th>З доп.</th><th>Без</th><th>Всього</th><th>%</th></tr></thead><tbody>
-      ${rows.map(r => { const p = pctOf(r.up, r.no); return `<tr><td></td><td>${r.up}</td><td>${r.no}</td><td>${r.up + r.no}</td><td><span class="pill ${zoneOf(p)}">${fmtPct(p)}</span></td></tr>`; }).join('')}
-    </tbody></table>` : '<p class="st-note">Менеджери ще нічого не відмічали сьогодні.</p>'}
+function addStat(k){
+  pending = null; clearTimeout(pendTimer);
+  const id = newId();
+  me.stats[project][k] += 1;
+  lastLocal[project] = { kind: k, ts: Date.now(), id };
+  queue.push({ id, a: 'add', k, p: project });
+  saveQ(); setOpen(false);
+  toast('Зараховано: «' + KIND[k] + '» ✓');
+  flush();
+}
+
+function undoStat(){
+  if (!canUndo()) return;
+  const l = LL(), k = l.kind, m = me.stats[project];
+  m[k] = Math.max(0, m[k] - 1);
+  const i = l.id ? queue.findIndex(op => op.id === l.id) : -1;
+  if (i !== -1 && queue[i].id !== inflight) queue.splice(i, 1);   // ще не відправлено — просто прибираємо
+  else queue.push({ id: newId(), a: 'undo', k, p: project });     // уже в таблиці — відправляємо скасування
+  lastLocal[project] = null;
+  saveQ(); setOpen(false);
+  toast('Останнє скасовано');
+  flush();
+}
+
+// Фонова відправка черги по одній дії
+async function flush(){
+  if (flushing || !queue.length) return;
+  flushing = true;
+  try {
+    while (queue.length){
+      const op = queue[0]; inflight = op.id;
+      const d = await api({ a: op.a, k: op.k || '', id: op.id, p: op.p || 'bull' });
+      if (d.error && d.error !== 'kind') throw new Error(d.error);
+      queue = queue.filter(x => x.id !== op.id); inflight = null;
+      if (d.stats) snap(d); else saveQ();
+      if (!queue.length && d.stats){ me = applyQueue(d.stats, d.date); }
+    }
+    me.offline = false; offlineWarned = false; clearTimeout(retryTimer);
+  } catch(e){
+    me.offline = true;
+    if (!offlineWarned){ offlineWarned = true; toast('Немає зв’язку. Відмітки збережено, відправимо автоматично.'); }
+    scheduleRetry();
+  } finally {
+    flushing = false; inflight = null;
+    if (!pending) renderDock();
+  }
+}
+function scheduleRetry(){ clearTimeout(retryTimer); retryTimer = setTimeout(() => (role === 'admin' && !team) || (role === 'manager' && (!me || !me.date)) ? initStats() : flush(), 10000); }
+window.addEventListener('online', () => { if (role === 'manager') flush(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && role === 'manager') flush(); });
+
+// ---- Команда (для керівника) ----
+async function refreshTeam(){
+  try {
+    const d = await api({ a: 'team' });
+    if (d.error) throw new Error(d.error);
+    team = d; stErr = '';
+  } catch(e){ stErr = 'Не вдалося оновити.'; }
+  renderDock(); renderTeam();
+}
+function toggleTeam(){
+  const open = document.body.classList.toggle('team-open');
+  clearInterval(teamTimer);
+  if (open){ renderTeam(); refreshTeam(); teamTimer = setInterval(refreshTeam, 60000); }
+  renderDock();
+}
+const teamRows = k => (team && team.projects && team.projects[k]) || [];
+function teamTable(k){
+  const P = projOf(k);
+  // Показуємо тільки тих, хто сьогодні щось відмітив у цьому проєкті
+  const rows = teamRows(k).filter(r => r.up + r.no > 0).sort((a, b) => (pctOf(b.up, b.no) ?? -1) - (pctOf(a.up, a.no) ?? -1));
+  const tu = rows.reduce((s, r) => s + r.up, 0), tn = rows.reduce((s, r) => s + r.no, 0);
+  const head = `<h4 class="tp-pj" style="--c:${P.color}"><span class="pj-dot"></span>${P.title}${k === project ? ' <small>зараз відкрито</small>' : ''}</h4>`;
+  if (!team) return '';
+  if (!rows.length) return head + '<p class="st-note">Сьогодні в цьому проєкті ще ніхто нічого не відмічав.</p>';
+  return head + `<table class="st-team" data-p="${k}"><colgroup><col class="n"><col class="v"><col class="s"><col class="s"><col class="p"></colgroup><thead><tr><th>Менеджер</th><th>Допродаж</th><th>Без</th><th>Всього</th><th>%</th></tr></thead><tbody>
+      ${rows.map(r => { const p = pctOf(r.up, r.no); return `<tr><td data-l="${r.login}"></td><td>${r.up}</td><td>${r.no}</td><td>${r.up + r.no}</td><td><span class="pill ${zoneOf(p)}">${fmtPct(p)}</span></td></tr>`; }).join('')}
+    </tbody><tfoot><tr><td>Разом за день</td><td>${tu}</td><td>${tn}</td><td>${tu + tn}</td><td><span class="pill ${zoneOf(pctOf(tu, tn))}">${fmtPct(pctOf(tu, tn))}</span></td></tr></tfoot></table>`;
+}
+function renderTeam(){
+  const box = $('#teamPop');
+  if (!document.body.classList.contains('team-open')) return;
+  const order = [project].concat(PROJECTS.map(p => p.key).filter(k => k !== project)); // поточний проєкт — першим
+  box.innerHTML = `<header><div><h3>Статистика команди</h3><small>${team ? 'Сьогодні, ' + team.date + ' · оновлюється щохвилини' : 'Завантаження…'}</small></div>
+      <button class="x" id="tpX" aria-label="Закрити">×</button></header>
+    ${order.map(teamTable).join('')}
+    ${team ? '<p class="st-note">«Разом» — відсоток допродажу по всіх замовленнях команди в проєкті за сьогодні.</p>' : ''}
     <div class="st-legend"><span class="z-red"><i></i>до 69,9%</span><span class="z-yellow"><i></i>70–79,9%</span><span class="z-green"><i></i>80–100%</span></div>
-    <div class="st-err">${err || ''}</div>
-    <button class="st-refresh" id="stRefresh">Оновити зараз</button>`;
-  body.querySelectorAll('.st-team tbody td:first-child').forEach((td, i) => td.textContent = rows[i].login);
-  $('#stRefresh').onclick = refreshStats;
+    ${stErr ? `<p class="st-note">${stErr}</p>` : ''}`;
+  box.querySelectorAll('.st-team tbody td[data-l]').forEach(td => { const l = td.dataset.l; td.textContent = NAMES[l] || l.split('@')[0]; td.title = l; td.removeAttribute('data-l'); });
+  $('#tpX').onclick = toggleTeam;
 }
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if (document.body.classList.contains('team-open')) toggleTeam(); if (document.body.classList.contains('st-open')) setOpen(false); } });
+document.addEventListener('click', e => {
+  if (!e.target.isConnected) return; // кнопку щойно перемалювали — це не клік поза віконцем
+  if (document.body.classList.contains('st-open') && !e.target.closest('#dock')) setOpen(false);
+  if (document.body.classList.contains('team-open') && !e.target.closest('#teamPop') && !e.target.closest('#dock')) toggleTeam();
+});
 
-$('#stTab').onclick = () => document.body.classList.contains('st-open') ? closeStats() : openStats();
-$('#stClose').onclick = closeStats;
-$('#stBack').onclick = closeStats;
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('st-open')) closeStats(); });
 
 // ---- Вхід через Firebase ----
 firebase.initializeApp(firebaseConfig);
@@ -868,6 +1062,7 @@ auth.onAuthStateChanged(user => {
     document.body.className = '';
     if (!started){
       started = true;
+      renderProj();
       history.replaceState(null, '', location.pathname + location.search); // старт без відкритого товару
       showEmpty();
       load();
@@ -878,8 +1073,8 @@ auth.onAuthStateChanged(user => {
     document.body.className = 'auth-out';
     started = false;
     items = []; current = null;
-    closeStats(); role = null; me = null; team = null; updateTab();
-    try { localStorage.removeItem(LS_KEY); } catch(e){}
+    document.body.classList.remove('team-open', 'st-open'); clearInterval(teamTimer); clearTimeout(retryTimer); clearInterval(refreshTimer); lastText = null; role = null; me = null; team = null; pending = null; queue = []; lastLocal = {}; renderDock();
+    try { PROJECTS.forEach(p => localStorage.removeItem('kc-data-v3-' + p.key)); localStorage.removeItem('kc-data-v2'); } catch(e){}
     history.replaceState(null, '', location.pathname + location.search);
     $('#list').innerHTML = ''; $('#main').innerHTML = '';
     $('#status').textContent = 'Завантаження…';
